@@ -53,6 +53,8 @@ asyncio_mode = "auto"
 [tool.importlinter]
 root_package = "agent_orchestrator"
 include_external_packages = true
+asyncio_default_fixture_loop_scope = "function"
+
 
 [[tool.importlinter.contracts]]
 name = "Dependency rule: bootstrap > features > infrastructure > domain"
