@@ -2,7 +2,7 @@ from importlib.metadata import version
 
 from fastapi.testclient import TestClient
 
-from src.agent_orchestrator.bootstrap.app import create_app
+from agent_orchestrator.bootstrap.app import create_app
 
 
 def test_healthz_returns_ok_with_service_name_and_version() -> None:
