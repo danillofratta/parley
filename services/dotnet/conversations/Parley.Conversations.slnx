@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Parley.Conversations/Parley.Conversations.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Parley.Conversations.Tests/Parley.Conversations.Tests.csproj" />
+  </Folder>
+</Solution>

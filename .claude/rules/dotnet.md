@@ -6,9 +6,6 @@ paths:
 
 - .NET 10 (LTS), SDK pinned in `global.json`. Nullable enabled,
   `TreatWarningsAsErrors`, file-scoped namespaces.
-- Projects per service: `<Service>.Domain` (no framework references),
-  `<Service>` (Minimal API host + `Features/` + `Infrastructure/`),
-  and test projects. The Domain project boundary is enforced by the compiler.
 - Slice files follow the table in `architecture.md`, one type per file:
   `<UseCase>Request`, `<UseCase>Response`, `<UseCase>Command`/`Query`,
   `<UseCase>Result`, `<UseCase>Validator`, `<UseCase>Handler`,
