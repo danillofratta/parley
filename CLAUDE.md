@@ -3,6 +3,15 @@
 Omnichannel customer service platform with AI agents. Public reference
 architecture and learning project: every decision must be explainable.
 
+## Current focus (2026-11-30 to 2027-02-21)
+
+Only `services/python/agent-orchestrator` ("Parley AI"), run serverless on
+AWS (Lambda + Function URL, Bedrock, DynamoDB, S3, S3 Vectors) and then
+Azure, under a hard budget of US$ 5/month. Go, .NET and Kafka are paused.
+Scope, production standard, cost guardrails and roadmap:
+
+@docs/parley-ai-track.md
+
 ## Architecture in one paragraph
 
 Microservices in three stacks, all built with the same three patterns:
