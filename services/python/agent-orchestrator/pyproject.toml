@@ -1,0 +1,71 @@
+[project]
+name = "agent-orchestrator"
+version = "0.1.0"
+description = "Parley AI: the agent service of the Parley Platform"
+readme = "README.md"
+authors = [
+    { name = "Danillo Fratta", email = "danillo.fratta@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "dependency-injector>=4.49.1",
+    "fastapi>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "uuid6>=2025.0.1",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "ASYNC", "S"]
+ignore = ["N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "src"
+packages = ["agent_orchestrator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.importlinter]
+root_package = "agent_orchestrator"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dependency rule: bootstrap > features > infrastructure > domain"
+type = "layers"
+layers = [
+    "agent_orchestrator.bootstrap",
+    "agent_orchestrator.features",
+    "agent_orchestrator.infrastructure",
+    "agent_orchestrator.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain uses the standard library only"
+type = "forbidden"
+source_modules = ["agent_orchestrator.domain"]
+forbidden_modules = ["fastapi", "pydantic", "pydantic_settings", "dependency_injector", "langchain_core", "langgraph", "boto3"]
