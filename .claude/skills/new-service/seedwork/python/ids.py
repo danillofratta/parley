@@ -1,8 +1,9 @@
+import sys
 from uuid import UUID
 
-try:
-    from uuid import uuid7  # Python 3.14+
-except ImportError:  # pragma: no cover - older interpreters
+if sys.version_info >= (3, 14):
+    from uuid import uuid7
+else:  # pragma: no cover - Python 3.13 needs the uuid6 backport
     from uuid6 import uuid7
 
 
