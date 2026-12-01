@@ -54,6 +54,21 @@ flowchart LR
 
 _Coming with OC-001._
 
+## Repository workflow
+
+The agent CI workflow runs on every pull request to `main` and every push to
+`main`. It intentionally has no path filter, so a required check is also
+reported for pull requests that do not change the agent service.
+
+After OC-AI-102 is merged, configure the repository to:
+
+- Require a pull request and the `agent` status check before merging into `main`.
+- Allow squash merging only, with the PR title as the default squash commit message.
+- Automatically delete head branches after merge.
+
+The branch and PR conventions are documented in
+[git-and-docs.md](.claude/rules/git-and-docs.md).
+
 ## License
 
 MIT
